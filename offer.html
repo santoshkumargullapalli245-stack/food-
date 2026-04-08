@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            background-color: #111;
+        }
+
+
+        img[type="img"]{
+            margin:0 40%;
+            position: absolute;
+        }
+
+        img[type=light]{
+            margin:235px 55%;
+            opacity:0.9;
+            position: absolute;
+        }
+
+        svg[type=svg]{
+            margin: -15.7% 36.5%;
+            transform: rotate(40deg);
+            position: absolute;
+            display:none;
+            cursor: pointer;
+            z-index: 1;
+        }
+
+        @keyframes ight {
+            0% { opacity: 0; }
+            50% { opacity: 1; }
+            100% { opacity: 0; }
+        }
+
+        .animate {
+            animation: light 2s ease-in-out 10;
+        }
+
+        .error1{
+            margin:32% 27%;
+            transform: rotate(-52deg);
+            font-size: 40px;
+            font-weight: bold;
+            z-index: 2;
+            color: red;
+            position: absolute;
+            display:none;
+        }
+
+        .error2{
+            color:white;
+            position: absolute;
+            text-align: left;
+            margin:1% 20px;
+            z-index:1;
+        }
+    </style>
+</head>
+<body>
+    <div class="error">
+        <img type="img" src="/images/man-sufering-fear.png" width="500" height="700">
+        <img type="light" id="l" src="/images/sleek-modern-flashlight-illustration.png" width="30" height="30">
+        <svg type="svg" id="light" viewBox="0 0 50 50" width="270" height="950">
+            <path d="M50 10 L-50 220 L300 220 Z" fill="white"/>
+        </svg>
+        <div class="error1" id="msg">
+            <h>404 Error</h>
+        </div>
+    </div>
+    <div class="error2">
+        <h>Hello?? Is somebody there?</h>
+        <p>We know it's scary,but the page you're trying to reach can't be found.Perhaps it was just a bad link dream?</p>
+    </div>
+    <script>
+        const light = document.getElementById('light');
+        const l = document.getElementById('l');
+        const msg = document.getElementById('msg');
+
+        l.addEventListener('click',()=>{
+            light.style.display="block";
+            msg.style.display = "block";
+            light.classList.remove("animate");
+            void light.offsetWidth;
+            light.classList.add("animate");
+        })
+    </script>
+</body>
+</html>
